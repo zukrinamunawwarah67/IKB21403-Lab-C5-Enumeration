@@ -178,8 +178,14 @@ NTP enumeration was attempted to identify time synchronisation information. The 
 **Finding:** The NTP service was not accessible through the tested UDP port 123 query.
 
 **Evidence:**  
-<!-- Insert screenshot: NTP enumeration command and result. -->
-*Figure 8. NTP enumeration attempt against the target.*
+
+**Evidence:**
+
+![Figure 8.1](evidence/IMG_5075.png)
+*Figure 8.1. Checking NTP-related network ports and running processes on Metasploitable 2.*
+
+![Figure 8.2](evidence/IMG_5074.png)
+*Figure 8.2. NTP package verification and ntpq query showing that the NTP daemon was not running.*
 
 ### Challenge 9 – FTP Banner
 
