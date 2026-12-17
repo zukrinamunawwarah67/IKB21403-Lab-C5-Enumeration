@@ -430,10 +430,10 @@ DNS cache snooping was included in the practical work. The retained evidence con
 
 **Evidence:**  
 
-![Figure 23.1. DNS cache snooping for example.com](evidence/challenge23-example-com.png)
+![Figure 23.1](evidence/IMG_5036.png)
 *Figure 23.1. Performing a non-recursive DNS query for example.com against the target DNS server (10.0.2.4). The response returned no answer records.*
 
-![Figure 23.2. DNS cache snooping for google.com](evidence/challenge23-google-com.png)
+![Figure 23.2](evidence/IMG_5038.png)
 *Figure 23.2. Performing a non-recursive DNS query for google.com against the target DNS server (10.0.2.4). The response also returned no answer records.*
 
 ### Challenge 24 – Wireshark OS Detection
