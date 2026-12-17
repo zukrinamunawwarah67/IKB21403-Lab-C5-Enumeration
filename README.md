@@ -532,8 +532,12 @@ IPv6 discovery was performed against the target. The target's link-local IPv6 ad
 **Interpretation:** IPv6 should be included in network assessments because services may be reachable over IPv6 even when an assessment focuses mainly on IPv4. The results show that the target had an active IPv6 interface and reachable services.
 
 **Evidence:**  
-<!-- Insert screenshots: ip -6 addr and nmap -6 scan output. -->
-*Figure 27. IPv6 discovery showing the target address and detected services.*
+
+![Figure 27.1](evidence/IMG_5057.png)
+*Figure 27.1. Identifying the IPv6 address configured on the Metasploitable 2 target using the `ip -6 addr` command.*
+
+![Figure 27.2](evidence/IMG_5058.png)
+*Figure 27.2. Performing an IPv6 scan using Nmap to identify open services (SSH, DNS, FTP and PostgreSQL) and fingerprint the target operating system as Linux 2.6.x.*
 
 ### Challenge 28 – NTP Trace
 
