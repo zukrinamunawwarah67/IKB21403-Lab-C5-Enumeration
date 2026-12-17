@@ -119,8 +119,12 @@ SNMPwalk was attempted using the `public` community string. The earlier test rep
 **Interpretation:** This result indicates that SNMP information was not available through that particular test at that time. It should not be interpreted as proof that SNMP was never exposed on the target, because a later SNMP NSE test during the full enumeration exercise reported UDP port 161 as open.
 
 **Evidence:**  
-<!-- Insert screenshot: SNMPwalk command and timeout/port result. -->
-*Figure 4. SNMPwalk attempt showing no response from the target.*
+
+![Figure 4.1](evidence/IMG_5068.png)
+*Figure 4.1. Successful SNMPwalk enumeration showing system information, network interfaces and memory details from the target.*
+
+![Figure 4.2](evidence/IMG_5067.png)
+*Figure 4.2. Continuation of SNMPwalk results showing additional OID values and SNMP management information.*
 
 ### Challenge 5 – TTL OS Fingerprinting
 
