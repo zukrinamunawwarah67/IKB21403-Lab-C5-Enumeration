@@ -349,7 +349,8 @@ The `rpcinfo -p 10.0.2.4` command was used to list registered RPC programs. The 
 **Interpretation:** RPC service information can reveal which remote services are available and which ports they use. This information can help map the target's network services and identify unnecessary exposure.
 
 **Evidence:**  
-<!-- Insert screenshot: rpcinfo -p output. -->
+
+![Figure 19](evidence/IMG_5092.png)
 *Figure 19. RPC program and service enumeration results.*
 
 ### Challenge 20 – DNSSEC Enumeration
@@ -361,7 +362,8 @@ DNSSEC-related enumeration was attempted. The result recorded during the exercis
 **Interpretation:** The result means the tested query did not reveal an NSEC chain. It should not be interpreted as a complete assessment of the DNSSEC configuration.
 
 **Evidence:**  
-<!-- Insert screenshot: DNSSEC/NSEC enumeration output. -->
+
+![Figure 20](evidence/IMG_5093.png)
 *Figure 20. DNSSEC enumeration showing no NSEC records found.*
 
 ### Challenge 21 – Windapsearch LDAP
