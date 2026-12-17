@@ -103,7 +103,10 @@ DNS enumeration was performed using DNS lookup tools, including `nslookup` and `
 **Interpretation:** The DNS service could be identified, but the attempted queries did not provide a complete DNS record set. A failed zone transfer means that the tested request did not retrieve the zone; it does not prove that every DNS configuration is secure.
 
 **Evidence:**  
-<!-- Insert screenshots: nslookup/dig output and DNS service identification. -->
+
+![Figure 3.1](evidence/IMG_5065.png)
+
+![Figure 3.2](evidence/IMG_5066.png)
 *Figure 3. DNS enumeration showing the target DNS service and query results.*
 
 ### Challenge 4 – SNMPwalk
