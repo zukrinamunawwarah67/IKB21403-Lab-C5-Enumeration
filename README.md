@@ -282,6 +282,7 @@ DNS zone-transfer attempts were made using DNS tools. The attempts did not retur
 **Interpretation:** The target did not disclose its DNS zone through the tested AXFR requests. A failed transfer is a useful result to record, but it only describes the tested request and does not replace a complete DNS configuration review.
 
 **Evidence:**  
+
 ![Figure 15](evidence/IMG_5027.png)
 *Figure 15. DNS zone-transfer attempt showing that no zone records were returned.*
 
@@ -310,7 +311,8 @@ Nmap service/version detection was performed against the target. The scan identi
 **Interpretation:** Version detection provides useful information for vulnerability research and patch assessment. A version number alone does not confirm that a particular vulnerability is exploitable; further validation is required.
 
 **Evidence:**  
-<!-- Insert screenshots: Nmap -sV output, including the service/version list. -->
+
+![Figure 16](evidence/IMG_5090.png)
 *Figure 16. Nmap service/version detection results for Metasploitable 2.*
 
 ### Challenge 17 – OS Detection
@@ -322,7 +324,8 @@ Nmap OS detection identified the target as a Linux system. The reported operatin
 **Interpretation:** This result is consistent with the Metasploitable 2 environment. OS detection is an estimate based on network responses and may not identify the exact distribution or kernel build.
 
 **Evidence:**  
-<!-- Insert screenshot: nmap -O output showing the OS guess. -->
+
+![Figure 17](evidence/IMG_5019.png)
 *Figure 17. Nmap operating system detection result.*
 
 ### Challenge 18 – Finger Enumeration
