@@ -469,8 +469,12 @@ IKE scanning was attempted against the target using `ike-scan`. The scan did not
 **Interpretation:** The test did not identify an active IKE VPN service on the target. Therefore, no authentication type, hash algorithm or encryption algorithm could be confirmed.
 
 **Evidence:**  
-<!-- Insert screenshots: ike-scan output and Nmap UDP port 500/4500 result. -->
-*Figure 25. IKE scan and UDP port check showing no accessible IKE service.*
+
+![Figure 25.1. IKE service and port verification](evidence/challenge25-ike-port-check.png)
+*Figure 25.1. Checking the target system's network configuration and verifying whether IKE-related UDP ports 500 and 4500 are listening.*
+
+![Figure 25.2. IKE scan results](evidence/challenge25-ike-scan.png)
+*Figure 25.2. Performing IKE scanning against Metasploitable 2 (10.0.2.4). The scan returned no handshake or notification responses, while Nmap confirmed that UDP ports 500 and 4500 were closed.*
 
 ### Challenge 26 – Full Enumeration Profile
 
