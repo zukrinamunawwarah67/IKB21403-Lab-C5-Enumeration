@@ -282,7 +282,7 @@ DNS zone-transfer attempts were made using DNS tools. The attempts did not retur
 **Interpretation:** The target did not disclose its DNS zone through the tested AXFR requests. A failed transfer is a useful result to record, but it only describes the tested request and does not replace a complete DNS configuration review.
 
 **Evidence:**  
-<!-- Insert screenshot: dig AXFR or dnsrecon zone-transfer result. -->
+![Figure 15](evidence/IMG_5027.png)
 *Figure 15. DNS zone-transfer attempt showing that no zone records were returned.*
 
 ### Challenge 16 – Version Detection
