@@ -325,7 +325,7 @@ Nmap OS detection identified the target as a Linux system. The reported operatin
 
 **Evidence:**  
 
-![Figure 17](evidence/IMG_5019.png)
+![Figure 17](evidence/IMG_5091.png)
 *Figure 17. Nmap operating system detection result.*
 
 ### Challenge 18 – Finger Enumeration
