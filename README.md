@@ -167,7 +167,8 @@ The worksheet describes using SMTP `VRFY` and `EXPN` commands to check whether a
 **Limitation:** The SMTP enumeration results from Challenge 29 should not be substituted for a manual VRFY/EXPN transcript.
 
 **Evidence:**  
-<!-- Insert screenshot: manual SMTP VRFY/EXPN session, if available. -->
+
+![Figure 7](evidence/IMG_5073.png)
 *Figure 7. SMTP VRFY/EXPN enumeration attempt.*
 
 ### Challenge 8 – NTP Enumeration
