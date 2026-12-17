@@ -489,8 +489,39 @@ The NTP check did not identify an accessible NTP service, and the earlier NTP sc
 **Interpretation:** Combining results provides a clearer picture of the target than relying on one scan. Some services returned useful information, while other tests returned negative or limited results. These differences are important and have been recorded rather than assuming every service was vulnerable.
 
 **Evidence:**  
-<!-- Insert screenshots: rpcinfo, showmount, SNMP NSE, LDAP, SMB/null-session and full service scan outputs. -->
-*Figure 26. Full enumeration profile compiled from the target's exposed services.*
+
+![Figure 26.1](evidence/IMG_5106.png)
+*Figure 26.1. Enumerating RPC services on Metasploitable 2 using rpcinfo and Nmap to identify available RPC programs and services.*
+
+![Figure 26.2](evidence/IMG_5106.png)
+*Figure 26.2. Checking the NTP service on UDP port 123 using Nmap. The scan indicates that the port is closed.*
+
+![Figure 26.3](evidence/IMG_5106.png)
+*Figure 26.3. Identifying the SNMP service running on UDP port 161 and retrieving SNMP engine information from the target.*
+
+![Figure 26.4](evidence/IMG_5106.png)
+*Figure 26.4. Identifying the NFS export available on the target using showmount, which reveals the exported /* directory.*
+
+![Figure 26.5](evidence/IMG_.png)
+*Figure 26.5. Enumerating LDAP directory information and identifying the naming context dc=localdomain and supported LDAP features.*
+
+![Figure 26.6](evidence/IMG_.png)
+*Figure 26.6. Identifying the DNS service and retrieving the BIND version information, which indicates version 9.4.2.*
+
+![Figure 26.7](evidence/IMG_.png)
+*Figure 26.7. Enumerating SMB information, including the WORKGROUP name, target server details and available user accounts.*
+
+![Figure 26.8](evidence/IMG_.png)
+*Figure 26.8. Identifying available SMB shares, their access permissions and the target's password policy information.*
+
+![Figure 26.9](evidence/IMG_.png)
+*Figure 26.9. Retrieving additional SMB account information, including usernames and relative identifiers (RIDs), using enum4linux.*
+
+![Figure 26.10](evidence/IMG_.png)
+*Figure 26.10. Identifying open ports and running services on Metasploitable 2 using Nmap service detection.*
+
+![Figure 26.11](evidence/IMG_.png)
+*Figure 26.11. Identifying the target operating system as Linux 2.6.x and examining the versions of services running on the target.*
 
 ### Challenge 27 – IPv6 Discovery
 
