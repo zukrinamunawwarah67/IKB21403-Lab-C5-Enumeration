@@ -337,7 +337,8 @@ The finger service check was attempted. The connection was refused, so no logged
 **Interpretation:** The service was not available through the tested connection. This is a negative enumeration result rather than evidence of exposed user information.
 
 **Evidence:**  
-<!-- Insert screenshot: finger command and connection-refused output. -->
+
+![Figure 18](evidence/IMG_5092.png)
 *Figure 18. Finger enumeration attempt showing that the connection was refused.*
 
 ### Challenge 19 – RPC Info
@@ -350,7 +351,7 @@ The `rpcinfo -p 10.0.2.4` command was used to list registered RPC programs. The 
 
 **Evidence:**  
 
-![Figure 19](evidence/IMG_5092.png)
+![Figure 19](evidence/IMG_5093.png)
 *Figure 19. RPC program and service enumeration results.*
 
 ### Challenge 20 – DNSSEC Enumeration
@@ -363,7 +364,7 @@ DNSSEC-related enumeration was attempted. The result recorded during the exercis
 
 **Evidence:**  
 
-![Figure 20](evidence/IMG_5093.png)
+![Figure 20](evidence/IMG_5099.png)
 *Figure 20. DNSSEC enumeration showing no NSEC records found.*
 
 ### Challenge 21 – Windapsearch LDAP
