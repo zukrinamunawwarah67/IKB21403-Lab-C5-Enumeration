@@ -1,2 +1,533 @@
-# IKB21403-Lab-C5-Enumeration
-Lab C5 – Enumeration Technical Report
+# IKB21403 – Vulnerability Analysis
+## Lab C5: Enumeration Technical Report
+
+**Student Name:** Siti Zukrina Munawwarah Binti Zul Azri  
+**Class:** L01-B04  
+**Target Machine:** Metasploitable 2  
+**Target IP Address:** `10.0.2.4`  
+**Attacker Machine:** Kali Linux 2025.3  
+**Attacker IP Address:** `10.0.2.15`  
+**Virtualisation Platform:** Oracle VM VirtualBox  
+**Date:** 17 December 2026
+
+---
+
+## 1. Introduction
+
+This report documents the enumeration activities carried out for Lab C5 in IKB21403 – Vulnerability Analysis. The purpose of the lab was to identify information that could be gathered from a target machine before carrying out any further security assessment. The activities included host discovery, port and service scanning, operating system fingerprinting, and enumeration of services such as FTP, SMB, DNS, LDAP, NFS, SNMP, RPC, SMTP and NTP.
+
+The practical work was conducted in a controlled virtual laboratory using Kali Linux as the attacker machine and Metasploitable 2 as the target machine. Both virtual machines were configured in VirtualBox for the lab network. The target used during the exercises was `10.0.2.4`, while the Kali machine used `10.0.2.15`.
+
+The worksheet provides 30 challenges and requires students to complete at least 10. Completing all 30 challenges is stated as the requirement for full marks. This report records the observed results, including cases where a service was closed, a query returned no useful information, or an enumeration script could not identify the requested data. A negative result is still useful because it shows what was tested and what information was not exposed by that particular test.
+
+## 2. Objectives
+
+The objectives of this lab were:
+
+- To identify whether the target host was reachable on the lab network.
+- To discover open ports and identify the services running on the target.
+- To estimate the target operating system using network responses.
+- To collect information from exposed network services.
+- To identify possible information disclosure and insecure service configurations.
+- To compare results from different enumeration tools.
+- To record evidence, explain the findings and state the limitations of each test.
+
+## 3. Lab Environment
+
+| Component | Details |
+|---|---|
+| Attacker machine | Kali Linux 2025.3 |
+| Attacker IP | `10.0.2.15` |
+| Target machine | Metasploitable 2 |
+| Target IP | `10.0.2.4` |
+| Hypervisor | Oracle VM VirtualBox |
+| Main tools | Nmap, `ike-scan`, `rpcinfo`, `showmount`, `ldapsearch`, `enum4linux`, `smbclient`, `dig`, `ntptrace`, Wireshark |
+| Network | Isolated VirtualBox lab network |
+
+All scans in this report were directed at the Metasploitable 2 virtual machine in the lab environment. The results should not be treated as findings about any public or third-party system.
+
+## 4. Methodology
+
+The enumeration process was completed in stages. First, connectivity to the target was checked. Next, Nmap was used to identify open ports, services and operating system information. Individual tools and Nmap scripts were then used to investigate selected services in more detail. Finally, the results were organised into a summary of the information discovered.
+
+The main commands used during the practical work included:
+
+```bash
+ping -c 4 10.0.2.4
+nmap -sV -O 10.0.2.4
+rpcinfo -p 10.0.2.4
+showmount -e 10.0.2.4
+ldapsearch -x -H ldap://10.0.2.4 -s base
+enum4linux -a 10.0.2.4
+smbclient -L //10.0.2.4 -N
+nmap -sU -p161 --script=snmp-info 10.0.2.4
+nmap -p25 --script=smtp-enum-users 10.0.2.4
+nmap -p25 --script=smtp-open-relay 10.0.2.4
+ntptrace 10.0.2.4
+```
+
+The commands above are examples of the commands used across the relevant exercises. Not every command was used for every challenge.
+
+## 5. Challenge Results and Findings
+
+### Challenge 1 – NetBIOS Enumeration
+
+NetBIOS enumeration is used to collect information about a host, such as its computer name, workgroup and network services. The worksheet suggests using `nbtstat -a` against the target. The retained evidence for this report does not contain a conclusive NetBIOS name table, so no hostname or NetBIOS name is claimed as a verified result.
+
+**Finding:** No conclusive NetBIOS name-table result is recorded in the available evidence.
+
+**Limitation:** A successful NetBIOS enumeration result should include the returned name table or equivalent Nmap/SMB evidence.
+
+**Evidence:**  
+<!-- Insert screenshot: Challenge 1 NetBIOS command and output. -->
+*Figure 1. NetBIOS enumeration attempt against the Metasploitable 2 target.*
+
+### Challenge 2 – Fast Nmap Scan
+
+A fast Nmap scan is used to quickly check commonly used TCP ports. A later, more detailed service scan was performed against the target and is documented under Challenge 16 and Challenge 30. The available evidence does not preserve a separate output for the fast-scan command, so the detailed scan results are not presented as if they were the original fast-scan output.
+
+**Finding:** The target was reachable. A separate fast-scan result is not available in the retained evidence.
+
+**Evidence:**  
+<!-- Insert screenshot: Challenge 2 fast Nmap scan. -->
+*Figure 2. Fast Nmap scan of the target machine.*
+
+### Challenge 3 – DNS Records
+
+DNS enumeration was performed using DNS lookup tools, including `nslookup` and `dig`. The target's DNS service was identified as ISC BIND version 9.4.2 on port 53. A reverse lookup returned `NXDOMAIN`. Attempts to obtain a zone transfer did not return a list of DNS records.
+
+**Finding:** DNS was available on the target, and the service banner identified ISC BIND 9.4.2. The reverse lookup and zone-transfer attempts did not disclose additional records.
+
+**Interpretation:** The DNS service could be identified, but the attempted queries did not provide a complete DNS record set. A failed zone transfer means that the tested request did not retrieve the zone; it does not prove that every DNS configuration is secure.
+
+**Evidence:**  
+<!-- Insert screenshots: nslookup/dig output and DNS service identification. -->
+*Figure 3. DNS enumeration showing the target DNS service and query results.*
+
+### Challenge 4 – SNMPwalk
+
+SNMPwalk was attempted using the `public` community string. The earlier test reported that UDP port 161 was closed, and the SNMPwalk request timed out without receiving a response.
+
+**Finding:** The initial SNMPwalk test did not retrieve system information because the request received no response.
+
+**Interpretation:** This result indicates that SNMP information was not available through that particular test at that time. It should not be interpreted as proof that SNMP was never exposed on the target, because a later SNMP NSE test during the full enumeration exercise reported UDP port 161 as open.
+
+**Evidence:**  
+<!-- Insert screenshot: SNMPwalk command and timeout/port result. -->
+*Figure 4. SNMPwalk attempt showing no response from the target.*
+
+### Challenge 5 – TTL OS Fingerprinting
+
+TTL values can provide an initial indication of the operating system because different operating systems commonly use different initial TTL values. The later packet analysis in Challenge 24 recorded a TTL value of 64 from the target.
+
+**Finding:** A TTL value of 64 was observed in the captured target response.
+
+**Interpretation:** A TTL of 64 is commonly associated with Linux/Unix systems. TTL is only an indicator and should be considered together with other evidence, such as Nmap OS detection.
+
+**Evidence:**  
+<!-- Insert screenshot: ping output or packet details showing TTL=64. -->
+*Figure 5. TTL value observed in a response from the target.*
+
+### Challenge 6 – Anonymous LDAP Query
+
+LDAP enumeration was performed against the target's LDAP service. The LDAP service was identified on TCP port 389. The base search returned the root entry with the object classes `top` and `OpenLDAProotDSE`. A later LDAP query identified the naming context `dc=localdomain` and the administrator distinguished name `cn=admin,dc=localdomain`. The group search returned zero entries.
+
+**Finding:** LDAP on port 389 responded to an anonymous base-level query and disclosed basic directory information. The available query did not return a list of LDAP groups.
+
+**Interpretation:** The response shows that some directory metadata could be obtained without supplying credentials. However, it does not demonstrate that all directory objects or user credentials were accessible anonymously.
+
+**Evidence:**  
+<!-- Insert screenshots: nmap LDAP root-DSE output and ldapsearch output. -->
+*Figure 6. LDAP enumeration showing the directory naming context and root entry.*
+
+### Challenge 7 – SMTP VRFY / EXPN
+
+The worksheet describes using SMTP `VRFY` and `EXPN` commands to check whether a mail server reveals valid user information. The retained evidence for the separate manual VRFY/EXPN exercise is incomplete. A later SMTP-related test is documented under Challenges 29 and 30.
+
+**Finding:** No separate conclusive VRFY/EXPN response is recorded for this challenge.
+
+**Limitation:** The SMTP enumeration results from Challenge 29 should not be substituted for a manual VRFY/EXPN transcript.
+
+**Evidence:**  
+<!-- Insert screenshot: manual SMTP VRFY/EXPN session, if available. -->
+*Figure 7. SMTP VRFY/EXPN enumeration attempt.*
+
+### Challenge 8 – NTP Enumeration
+
+NTP enumeration was attempted to identify time synchronisation information. The later NTP trace test is documented under Challenge 28. The target did not provide an accessible NTP service on UDP port 123 during that test.
+
+**Finding:** The NTP service was not accessible through the tested UDP port 123 query.
+
+**Evidence:**  
+<!-- Insert screenshot: NTP enumeration command and result. -->
+*Figure 8. NTP enumeration attempt against the target.*
+
+### Challenge 9 – FTP Banner
+
+FTP banner enumeration identified the FTP service running on TCP port 21 as vsFTPd version 2.3.4.
+
+**Finding:** TCP port 21 was open and the service banner identified vsFTPd 2.3.4.
+
+**Interpretation:** Service banners can reveal software names and versions. This information can help an assessor identify outdated software that may require further verification.
+
+**Evidence:**  
+<!-- Insert screenshot: FTP banner or Nmap service-version result. -->
+*Figure 9. FTP service banner identifying vsFTPd 2.3.4.*
+
+### Challenge 10 – Anonymous FTP Login
+
+An anonymous FTP login was tested against the target. The login was accepted with FTP response code `230`.
+
+**Finding:** Anonymous FTP login was successful.
+
+**Interpretation:** Anonymous access may allow users without individual accounts to access files on an FTP server. The permissions and contents of accessible directories should be reviewed to determine whether sensitive information is exposed.
+
+**Evidence:**  
+<!-- Insert screenshot: FTP anonymous login showing response code 230. -->
+*Figure 10. Successful anonymous FTP login to the target.*
+
+### Challenge 11 – SMB NSE Enumeration
+
+SMB enumeration was attempted using Nmap scripts and other SMB discovery tools. The retained evidence confirms that SMB-related services were available on the target, and the later SMB enumeration is described under Challenge 12 and Challenge 26. A separate complete output for both worksheet NSE commands is not preserved.
+
+**Finding:** SMB services were identified during the broader scan. The separate Challenge 11 NSE output is incomplete.
+
+**Evidence:**  
+<!-- Insert screenshot: smb-os-discovery and/or smb-enum-users output. -->
+*Figure 11. SMB NSE enumeration attempt.*
+
+### Challenge 12 – Enum4linux
+
+The `enum4linux -a 10.0.2.4` command was used to enumerate SMB information. The output identified the `WORKGROUP` workgroup and returned user and group information, including accounts such as `msfadmin`, `root`, `nobody`, `user` and other system accounts. The enumeration also showed information about the Samba server and its domain/workgroup configuration.
+
+**Finding:** Enum4linux disclosed SMB account and workgroup information from the target.
+
+**Interpretation:** Exposing account names can help an attacker understand the accounts present on a system and may support further password-auditing attempts. Account enumeration should therefore be restricted where it is not required.
+
+**Evidence:**  
+<!-- Insert screenshots: enum4linux user/group output and workgroup information. -->
+*Figure 12. Enum4linux output showing discovered accounts and workgroup details.*
+
+### Challenge 13 – NFS Exports
+
+The `showmount -e 10.0.2.4` command was used to check the NFS export list. The target returned an export entry of `/*`.
+
+**Finding:** The NFS export list disclosed `/*`.
+
+**Interpretation:** An export entry using a broad path can indicate an overly permissive NFS configuration. The actual access available to a client depends on the server's export options and permissions, so the export listing alone should not be treated as proof that every file can be read or modified.
+
+**Evidence:**  
+<!-- Insert screenshot: showmount -e output showing /*. -->
+*Figure 13. NFS export listing returned by the target.*
+
+### Challenge 14 – SNMP NSE
+
+An SNMP NSE scan was performed against UDP port 161. The later scan reported `161/udp open snmp` and returned SNMP information, including the enterprise value `net-snmp`. This differed from the earlier SNMPwalk attempt, which had timed out.
+
+**Finding:** The SNMP NSE test identified SNMP on UDP port 161 and retrieved basic SNMP engine information.
+
+**Interpretation:** The different results show why more than one enumeration method may be useful. A timeout from one query does not necessarily mean that every SNMP-related test will fail.
+
+**Evidence:**  
+<!-- Insert screenshot: nmap --script=snmp-info output. -->
+*Figure 14. SNMP NSE output identifying the SNMP service.*
+
+### Challenge 15 – DNS Zone Transfer
+
+DNS zone-transfer attempts were made using DNS tools. The attempts did not return a zone listing or additional DNS records.
+
+**Finding:** No successful DNS zone transfer was obtained.
+
+**Interpretation:** The target did not disclose its DNS zone through the tested AXFR requests. A failed transfer is a useful result to record, but it only describes the tested request and does not replace a complete DNS configuration review.
+
+**Evidence:**  
+<!-- Insert screenshot: dig AXFR or dnsrecon zone-transfer result. -->
+*Figure 15. DNS zone-transfer attempt showing that no zone records were returned.*
+
+### Challenge 16 – Version Detection
+
+Nmap service/version detection was performed against the target. The scan identified multiple services and versions, including:
+
+- FTP: vsFTPd 2.3.4 on TCP port 21.
+- SSH: OpenSSH 4.7p1 Debian 8ubuntu1 on TCP port 22.
+- Telnet: Linux telnetd on TCP port 23.
+- SMTP: Postfix smtpd on TCP port 25.
+- DNS: ISC BIND 9.4.2 on TCP port 53.
+- HTTP: Apache httpd 2.2.8 on TCP port 80.
+- RPC: rpcbind on TCP port 111.
+- SMB: Samba services on TCP ports 139 and 445.
+- LDAP: OpenLDAP on TCP port 389.
+- MySQL: MySQL 5.0.51a-3ubuntu5 on TCP port 3306.
+- PostgreSQL: PostgreSQL 8.3.x on TCP port 5432.
+- VNC: VNC protocol 3.3 on TCP port 5900.
+- IRC: UnrealIRCd on TCP port 6667.
+- AJP13: Apache JServ Protocol on TCP port 8009.
+- HTTP/Tomcat: Apache Tomcat/Coyote JSP engine 1.1 on TCP port 8180.
+
+**Finding:** The target exposed numerous services, including several older software versions.
+
+**Interpretation:** Version detection provides useful information for vulnerability research and patch assessment. A version number alone does not confirm that a particular vulnerability is exploitable; further validation is required.
+
+**Evidence:**  
+<!-- Insert screenshots: Nmap -sV output, including the service/version list. -->
+*Figure 16. Nmap service/version detection results for Metasploitable 2.*
+
+### Challenge 17 – OS Detection
+
+Nmap OS detection identified the target as a Linux system. The reported operating system range was Linux 2.6.9–2.6.33, with other scan output indicating a Linux 2.6.x system.
+
+**Finding:** The target was fingerprinted as a Linux operating system, with a 2.6.x kernel range.
+
+**Interpretation:** This result is consistent with the Metasploitable 2 environment. OS detection is an estimate based on network responses and may not identify the exact distribution or kernel build.
+
+**Evidence:**  
+<!-- Insert screenshot: nmap -O output showing the OS guess. -->
+*Figure 17. Nmap operating system detection result.*
+
+### Challenge 18 – Finger Enumeration
+
+The finger service check was attempted. The connection was refused, so no logged-in user information was returned.
+
+**Finding:** The finger enumeration attempt did not return user information because the connection was refused.
+
+**Interpretation:** The service was not available through the tested connection. This is a negative enumeration result rather than evidence of exposed user information.
+
+**Evidence:**  
+<!-- Insert screenshot: finger command and connection-refused output. -->
+*Figure 18. Finger enumeration attempt showing that the connection was refused.*
+
+### Challenge 19 – RPC Info
+
+The `rpcinfo -p 10.0.2.4` command was used to list registered RPC programs. The output identified portmapper, NFS, mountd, status and nlockmgr services across TCP and UDP ports.
+
+**Finding:** Several RPC-related services were registered on the target, including portmapper, NFS, mountd, status and nlockmgr.
+
+**Interpretation:** RPC service information can reveal which remote services are available and which ports they use. This information can help map the target's network services and identify unnecessary exposure.
+
+**Evidence:**  
+<!-- Insert screenshot: rpcinfo -p output. -->
+*Figure 19. RPC program and service enumeration results.*
+
+### Challenge 20 – DNSSEC Enumeration
+
+DNSSEC-related enumeration was attempted. The result recorded during the exercise was that no NSEC records were found.
+
+**Finding:** No NSEC records were identified by the attempted DNSSEC enumeration.
+
+**Interpretation:** The result means the tested query did not reveal an NSEC chain. It should not be interpreted as a complete assessment of the DNSSEC configuration.
+
+**Evidence:**  
+<!-- Insert screenshot: DNSSEC/NSEC enumeration output. -->
+*Figure 20. DNSSEC enumeration showing no NSEC records found.*
+
+### Challenge 21 – Windapsearch LDAP
+
+LDAP was investigated further using LDAP search commands. The service was identified as OpenLDAP 2.2.x–2.3.x on TCP port 389. The directory naming context was `dc=localdomain`, and the administrator entry was identified as `cn=admin,dc=localdomain`. The group search returned zero entries.
+
+**Finding:** The LDAP directory disclosed its naming context and administrator distinguished name, but the attempted group search did not return group entries.
+
+**Limitation:** The retained output supports LDAP enumeration, but it does not show the Windows Active Directory privileged groups listed as examples in the worksheet. Those groups are therefore not claimed as discovered.
+
+**Evidence:**  
+<!-- Insert screenshots: LDAP service detection and ldapsearch output. -->
+*Figure 21. LDAP search results showing the localdomain directory information.*
+
+### Challenge 22 – Correlation Table
+
+The purpose of this challenge was to compare information collected from multiple services. The available evidence contains SMB account information, LDAP directory information and SNMP service information. However, a complete three-source username-to-group correlation with matching identities was not verified.
+
+| Source | Information observed | Interpretation |
+|---|---|---|
+| SMB / Enum4linux | Workgroup `WORKGROUP`; accounts including `msfadmin`, `root`, `nobody` and `user` | SMB exposed account and workgroup information. |
+| LDAP | Naming context `dc=localdomain`; administrator DN `cn=admin,dc=localdomain` | LDAP exposed directory metadata. |
+| SNMP | SNMP service identified on UDP port 161; enterprise `net-snmp` | SNMP disclosed service/engine information. |
+
+**Finding:** Information from three services was brought together for comparison. The available results do not establish that the SMB and LDAP account names represent the same identities or groups.
+
+**Interpretation:** Correlation should only be made when there is evidence linking the records. Similar-looking account names should not automatically be treated as the same user.
+
+**Evidence:**  
+<!-- Insert screenshot: correlation table and supporting SMB, LDAP and SNMP results. -->
+*Figure 22. Comparison of information collected from SMB, LDAP and SNMP.*
+
+### Challenge 23 – DNS Cache Snooping
+
+DNS cache snooping was included in the practical work. The retained evidence confirms that this challenge was attempted, but the exact command output and whether the tested record was cached are not preserved in the report materials available for this version.
+
+**Finding:** A conclusive cached/not-cached result is not stated because the exact response is unavailable.
+
+**Limitation:** The final submission should include the actual `dig` output if it is available. An IP response or an NXDOMAIN response should only be interpreted according to the query flags and the DNS server's response.
+
+**Evidence:**  
+<!-- Insert screenshot: dig query with +norecurse and its complete response. -->
+*Figure 23. DNS cache snooping test against the target DNS service.*
+
+### Challenge 24 – Wireshark OS Detection
+
+Wireshark was used to inspect a TCP packet exchanged between the target and the Kali machine. The selected packet was a SYN/ACK response from `10.0.2.4:80` to `10.0.2.15:45942`. The packet details showed a TTL value of 64 and a TCP window size of 5792 bytes.
+
+**Finding:**
+- Packet type: TCP SYN/ACK.
+- Source: `10.0.2.4`, destination port 80.
+- Destination: `10.0.2.15`, destination port 45942.
+- TTL: 64.
+- TCP window size: 5792 bytes.
+
+**Interpretation:** The TTL value is consistent with a Linux/Unix host. The window-size value provides an additional fingerprinting clue, but it should not be used by itself to identify an exact operating system version.
+
+**Evidence:**  
+<!-- Insert screenshot: Wireshark packet list and packet details showing TTL and TCP window size. -->
+*Figure 24. Wireshark packet analysis showing TTL 64 and TCP window size 5792.*
+
+### Challenge 25 – IKE Scan VPN Fingerprinting
+
+IKE scanning was attempted against the target using `ike-scan`. The scan did not receive a handshake or notification response. A UDP scan of ports 500 and 4500 reported both ports as closed.
+
+**Finding:** No IKE response was obtained, and the tested IKE/IPsec ports were closed.
+
+**Interpretation:** The test did not identify an active IKE VPN service on the target. Therefore, no authentication type, hash algorithm or encryption algorithm could be confirmed.
+
+**Evidence:**  
+<!-- Insert screenshots: ike-scan output and Nmap UDP port 500/4500 result. -->
+*Figure 25. IKE scan and UDP port check showing no accessible IKE service.*
+
+### Challenge 26 – Full Enumeration Profile
+
+A full enumeration profile was prepared by combining information from multiple tools. The results included RPC program listings, NFS export information, SNMP service information, DNS and LDAP details, SMB shares and account enumeration, and service/version detection.
+
+The SMB null-session check reported that anonymous login was successful. The share listing included `print$`, `tmp`, `opt`, `IPC$` and `ADMIN$`. The `tmp` share was listed as accessible, while access to some other shares was denied. The NFS export listing showed `/*`. RPC enumeration identified portmapper, NFS, mountd, status and nlockmgr. SNMP NSE identified UDP port 161 and returned `net-snmp` engine information. DNS identified BIND 9.4.2, while LDAP disclosed the `dc=localdomain` naming context.
+
+The NTP check did not identify an accessible NTP service, and the earlier NTP scan reported UDP port 123 as closed.
+
+**Finding:** The combined profile showed that the target exposed multiple network services and disclosed information through SMB, NFS, RPC, DNS, LDAP and SNMP enumeration.
+
+**Interpretation:** Combining results provides a clearer picture of the target than relying on one scan. Some services returned useful information, while other tests returned negative or limited results. These differences are important and have been recorded rather than assuming every service was vulnerable.
+
+**Evidence:**  
+<!-- Insert screenshots: rpcinfo, showmount, SNMP NSE, LDAP, SMB/null-session and full service scan outputs. -->
+*Figure 26. Full enumeration profile compiled from the target's exposed services.*
+
+### Challenge 27 – IPv6 Discovery
+
+IPv6 discovery was performed against the target. The target's link-local IPv6 address was identified as `fe80::a00:27ff:fe2c:2fb0`. Nmap IPv6 OS detection identified the host as Linux 2.6.x, with a reported range of Linux 2.6.18–2.6.34. The scan also identified open IPv6 services on ports 22 (SSH), 53 (DNS), 2121 (FTP) and 5432 (PostgreSQL).
+
+**Finding:** The target responded over IPv6 and exposed several services through its link-local IPv6 address.
+
+**Interpretation:** IPv6 should be included in network assessments because services may be reachable over IPv6 even when an assessment focuses mainly on IPv4. The results show that the target had an active IPv6 interface and reachable services.
+
+**Evidence:**  
+<!-- Insert screenshots: ip -6 addr and nmap -6 scan output. -->
+*Figure 27. IPv6 discovery showing the target address and detected services.*
+
+### Challenge 28 – NTP Trace
+
+The NTP trace test was attempted using `ntptrace 10.0.2.4`. A follow-up Nmap service/version scan of UDP port 123 reported `123/udp closed ntp`.
+
+**Finding:** The target did not provide an accessible NTP service on UDP port 123 during the test.
+
+**Interpretation:** Since the NTP port was closed, the expected upstream time-server chain and stratum information could not be collected.
+
+**Evidence:**  
+<!-- Insert screenshot: ntptrace attempt and Nmap UDP 123 result. -->
+*Figure 28. NTP trace attempt and UDP port scan showing NTP as closed.*
+
+### Challenge 29 – SMTP Enumeration via Nmap
+
+SMTP enumeration was performed against TCP port 25 using the Nmap scripts `smtp-enum-users` and `smtp-open-relay`. The user-enumeration script returned the message `RCPT returned an unhandled status code`. The open-relay script reported that the server did not seem to be an open relay and that all tests failed.
+
+**Finding:** SMTP was open on TCP port 25, but the user-enumeration script did not return a confirmed list of valid users. The open-relay test did not identify an open relay.
+
+**Interpretation:** An open SMTP port does not automatically mean that the server allows unauthorised message relaying. The results should be reported as inconclusive user enumeration and no open relay detected by the test.
+
+**Evidence:**  
+<!-- Insert screenshots: smtp-enum-users and smtp-open-relay output. -->
+*Figure 29. SMTP enumeration results showing the script response and open-relay test.*
+
+### Challenge 30 – Final CTF Enumeration
+
+A final enumeration summary was prepared in `challenge30_summary.txt` for target `10.0.2.4`. The summary grouped the findings into 10 categories:
+
+1. OS fingerprinting – Linux 2.6.x / Ubuntu-Debian.
+2. Open ports – multiple open TCP ports identified using Nmap.
+3. SMB enumeration – anonymous login successful; shares listed as `tmp`, `opt`, `print$`, `IPC$` and `ADMIN$`.
+4. SNMP enumeration – SNMP identified on UDP port 161 and information retrieved.
+5. DNS enumeration – ISC BIND 9.4.2 identified on TCP port 53.
+6. LDAP enumeration – anonymous LDAP query returned directory information, including `dc=localdomain`.
+7. NFS enumeration – export `/*` discovered.
+8. SMTP enumeration – the final summary recorded VRFY results for `msfadmin` and `root`.
+9. IPv6 enumeration – link-local IPv6 address responded to ping.
+10. RPC enumeration – portmapper, NFS, mountd, status and nlockmgr identified.
+
+**Finding:** The final summary recorded 10 enumeration categories for the target.
+
+**Interpretation:** The final profile brought together findings from several protocols and tools. Some individual tests produced negative or limited results, such as the NTP and IKE checks, while other services disclosed useful information. The final summary is a consolidation of the observed enumeration categories, not a claim that every possible service was vulnerable.
+
+**Evidence:**  
+<!-- Insert screenshots: challenge30_summary.txt and final Nmap service/version scan. -->
+*Figure 30. Final CTF enumeration summary showing 10 identified categories.*
+
+## 6. Overall Analysis
+
+The enumeration results show that Metasploitable 2 exposed a wide range of network services. The most useful information was obtained through service/version detection, SMB enumeration, NFS export discovery, RPC enumeration, LDAP queries, DNS identification and SNMP NSE scanning.
+
+Several findings are worth highlighting:
+
+- **Information disclosure:** SMB and LDAP revealed account, workgroup and directory information. SNMP also returned service/engine information.
+- **Service exposure:** The target exposed services such as FTP, SSH, Telnet, SMTP, DNS, HTTP, SMB, LDAP, database services, VNC, IRC, RPC and NFS.
+- **Potentially weak access configuration:** Anonymous FTP login succeeded, SMB anonymous login succeeded, and the NFS export list disclosed `/*`. These results require permission and access checks before concluding the full impact.
+- **Negative results matter:** DNS zone transfer was not successful, the finger connection was refused, NTP was closed, and the IKE scan received no response. These results show that not every enumeration method returned useful information.
+- **Cross-checking is important:** The earlier SNMPwalk test timed out, while the later SNMP NSE test identified UDP port 161 as open. Using more than one method helped provide a more complete picture.
+
+Overall, the practical exercise showed that enumeration is an important early stage of vulnerability analysis. It helps identify exposed services, software versions and information that may assist a security assessor in understanding the target's attack surface.
+
+## 7. Limitations
+
+There were several limitations during the exercise:
+
+1. Some services did not respond to the selected enumeration method.
+2. Some Nmap scripts returned errors or unhandled status messages rather than a confirmed result.
+3. Service and operating system version detection provides an estimate and may not identify the exact software build.
+4. A service being open does not automatically prove that it is vulnerable.
+5. Some challenge evidence, such as separate NetBIOS, fast-scan, manual SMTP VRFY/EXPN and DNS cache snooping output, was not retained in the material used to prepare this report. Those results have not been invented.
+6. The results apply only to the lab configuration and may change if the virtual machine's network settings or services change.
+
+## 8. Recommendations
+
+Based on the findings, the following security improvements would reduce unnecessary information exposure:
+
+- Disable services that are not required.
+- Restrict anonymous FTP and SMB access.
+- Review NFS export paths and client access permissions.
+- Restrict LDAP anonymous queries to only the information that must be public.
+- Limit SNMP access and use secure community/authentication settings.
+- Keep exposed services updated and remove unsupported software versions.
+- Restrict access to administrative and database services through firewall rules.
+- Review IPv4 and IPv6 firewall policies together.
+- Monitor service exposure and repeat vulnerability assessments after configuration changes.
+
+These recommendations are general defensive measures based on the types of information identified during enumeration.
+
+## 9. Conclusion
+
+This lab provided practical experience in identifying hosts, scanning ports, detecting service versions and enumerating network protocols. Using Kali Linux against the Metasploitable 2 target helped demonstrate how much information can be collected from exposed services. The results included successful findings, limited responses and negative results. Recording all of these outcomes made the report more accurate and helped distinguish between a service being detected and a vulnerability being confirmed.
+
+The final CTF summary documented 10 enumeration categories, including OS fingerprinting, open ports, SMB, SNMP, DNS, LDAP, NFS, SMTP, IPv6 and RPC. The exercise improved my understanding of how enumeration supports vulnerability analysis and why exposed services should be properly configured and monitored.
+
+## 10. References
+
+1. UniKL MIIT. (2026). *IKB21403 Vulnerability Analysis: Chapter 5 – Enumeration* [Lab worksheet].
+2. Nmap Project. (n.d.). *Nmap Reference Guide*. https://nmap.org/book/man.html
+3. Kali Linux. (n.d.). *Kali Linux Documentation*. https://www.kali.org/docs/
+4. Wireshark Foundation. (n.d.). *Wireshark User’s Guide*. https://www.wireshark.org/docs/
+
+---
+
+## Evidence Image Checklist
+
+Replace each evidence placeholder in this README with the corresponding screenshot before submission. Upload the screenshots into an `evidence` folder in the same GitHub repository and use relative image links, for example:
+
+```markdown
+![Figure 1. NetBIOS enumeration](evidence/challenge01-netbios.png)
+```
+
+Keep the figure number and caption directly below or in the image alt text. Use readable screenshots that show the command and its output. Do not include screenshots that expose passwords or unrelated personal information.
