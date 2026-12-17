@@ -470,10 +470,10 @@ IKE scanning was attempted against the target using `ike-scan`. The scan did not
 
 **Evidence:**  
 
-![Figure 25.1. IKE service and port verification](evidence/challenge25-ike-port-check.png)
+![Figure 25.1](evidence/IMG_5105.png)
 *Figure 25.1. Checking the target system's network configuration and verifying whether IKE-related UDP ports 500 and 4500 are listening.*
 
-![Figure 25.2. IKE scan results](evidence/challenge25-ike-scan.png)
+![Figure 25.2](evidence/IMG_5106.png)
 *Figure 25.2. Performing IKE scanning against Metasploitable 2 (10.0.2.4). The scan returned no handshake or notification responses, while Nmap confirmed that UDP ports 500 and 4500 were closed.*
 
 ### Challenge 26 – Full Enumeration Profile
