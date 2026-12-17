@@ -194,7 +194,8 @@ FTP banner enumeration identified the FTP service running on TCP port 21 as vsFT
 **Interpretation:** Service banners can reveal software names and versions. This information can help an assessor identify outdated software that may require further verification.
 
 **Evidence:**  
-<!-- Insert screenshot: FTP banner or Nmap service-version result. -->
+
+![Figure 9](evidence/IMG_5076.png)
 *Figure 9. FTP service banner identifying vsFTPd 2.3.4.*
 
 ### Challenge 10 – Anonymous FTP Login
