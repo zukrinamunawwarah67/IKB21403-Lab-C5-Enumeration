@@ -334,21 +334,32 @@ LDAP was investigated further using LDAP search commands. The service was identi
 
 ### Challenge 22 – Correlation Table
 
-The purpose of this challenge was to compare information collected from multiple services. The available evidence contains SMB account information, LDAP directory information and SNMP service information. However, a complete three-source username-to-group correlation with matching identities was not verified.
+SNMP enumeration was performed against the target machine at `10.0.2.4`\. The SNMP service responded to enumeration requests and provided information about the operating system, hardware, network interfaces, memory, file systems, running processes and network services\.
 
-| Source | Information observed | Interpretation |
-|---|---|---|
-| SMB / Enum4linux | Workgroup `WORKGROUP`; accounts including `msfadmin`, `root`, `nobody` and `user` | SMB exposed account and workgroup information. |
-| LDAP | Naming context `dc=localdomain`; administrator DN `cn=admin,dc=localdomain` | LDAP exposed directory metadata. |
-| SNMP | SNMP service identified on UDP port 161; enterprise `net-snmp` | SNMP disclosed service/engine information. |
+|No.|Information Enumerated  |Findings / Results                                                                                                                                                     |
+|--:|------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|1  |Target IP Address       |`10.0.2.4`                                                                                                                                                             |
+|2  |SNMP Service            |SNMP service successfully responded to enumeration requests.                                                                                                           |
+|3  |Operating System        |Linux (Metasploitable 2).                                                                                                                                              |
+|4  |CPU Information         |GenuineIntel 11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz.                                                                                                           |
+|5  |Network Interfaces      |`lo` (loopback) and `eth0` (Ethernet).                                                                                                                                 |
+|6  |IP Addresses            |`10.0.2.4` and `127.0.0.1`.                                                                                                                                            |
+|7  |Memory Information      |Physical memory, virtual memory, memory buffers, cached memory, shared memory and swap space were identified.                                                          |
+|8  |File Systems            |Root directory (`/`) and boot directory (`/boot`) were identified.                                                                                                     |
+|9  |Running Processes       |Processes such as `init`, `kthreadd`, `migration/0`, `ksoftirqd/0`, `watchdog/0` and `events/0` were discovered.                                                       |
+|10 |Network Services / Ports|Ports 21, 23, 25, 80, 111, 139, 389, 445, 512, 513, 514, 1099, 1524, 2049, 3306, 5432, 5900, 6000, 6667, 8009 and 8180 were identified in the SNMP network information.|
+|11 |TCP Connections         |TCP connection information involving `10.0.2.4` and `10.0.2.15` was displayed.                                                                                         |
+|12 |SNMP Package            |The `snmp` package was already installed and up to date in Kali Linux.                                                                                                 |
 
-**Finding:** Information from three services was brought together for comparison. The available results do not establish that the SMB and LDAP account names represent the same identities or groups.
+**Finding:** The SNMP enumeration successfully retrieved information from the Metasploitable 2 target\. The results included system details, CPU information, network interfaces, IP addresses, memory information, file systems, running processes, network services and TCP connection information\.
 
-**Interpretation:** Correlation should only be made when there is evidence linking the records. Similar-looking account names should not automatically be treated as the same user.
+**Interpretation:** The amount of information returned shows that SNMP can expose useful details about a system and its network configuration\. This information could help an administrator monitor the machine, but it could also assist an attacker during reconnaissance if SNMP access is not properly restricted\.
 
-**Evidence:**  
-<!-- Insert screenshot: correlation table and supporting SMB, LDAP and SNMP results. -->
-*Figure 22. Comparison of information collected from SMB, LDAP and SNMP.*
+**Evidence:**
+
+<!-- Insert screenshot: SNMP enumeration table/output showing the retrieved system and network information. -->
+
+*Figure 22\. SNMP enumeration results showing system, hardware, process and network information collected from Metasploitable 2\.*
 
 ### Challenge 23 – DNS Cache Snooping
 
