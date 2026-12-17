@@ -490,22 +490,22 @@ The NTP check did not identify an accessible NTP service, and the earlier NTP sc
 
 **Evidence:**  
 
-![Figure 26.1](evidence/IMG_5106.png)
+![Figure 26.1](evidence/IMG_5107.png)
 *Figure 26.1. Enumerating RPC services on Metasploitable 2 using rpcinfo and Nmap to identify available RPC programs and services.*
 
-![Figure 26.2](evidence/IMG_5106.png)
+![Figure 26.2](evidence/IMG_5108.png)
 *Figure 26.2. Checking the NTP service on UDP port 123 using Nmap. The scan indicates that the port is closed.*
 
-![Figure 26.3](evidence/IMG_5106.png)
+![Figure 26.3](evidence/IMG_5109.png)
 *Figure 26.3. Identifying the SNMP service running on UDP port 161 and retrieving SNMP engine information from the target.*
 
-![Figure 26.4](evidence/IMG_5106.png)
+![Figure 26.4](evidence/IMG_5110.png)
 *Figure 26.4. Identifying the NFS export available on the target using showmount, which reveals the exported /* directory.*
 
-![Figure 26.5](evidence/IMG_.png)
+![Figure 26.5](evidence/IMG_5111.png)
 *Figure 26.5. Enumerating LDAP directory information and identifying the naming context dc=localdomain and supported LDAP features.*
 
-![Figure 26.6](evidence/IMG_.png)
+![Figure 26.6](evidence/IMG_5112.png)
 *Figure 26.6. Identifying the DNS service and retrieving the BIND version information, which indicates version 9.4.2.*
 
 ![Figure 26.7](evidence/IMG_.png)
