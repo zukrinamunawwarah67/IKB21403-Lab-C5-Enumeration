@@ -457,7 +457,7 @@ Wireshark was used to inspect a TCP packet exchanged between the target and the 
 ![Figure 24.2](evidence/5048D7CE-9A4D-47EA-B56C-311F77885AF0.png)
 *Figure 24.2. Inspecting the IP header of the target's SYN-ACK packet and identifying a TTL value of 64.*
 
-![Figure 24.3](evidence/IMG_5038.png)
+![Figure 24.3](evidence/631238AE-7C1E-423B-9186-EB3AD34B4B19.png)
 *Figure 24.3. Inspecting the TCP header and identifying the SYN-ACK flags and window size of 5792 bytes.*
 
 ### Challenge 25 – IKE Scan VPN Fingerprinting
