@@ -79,6 +79,7 @@ NetBIOS enumeration is used to collect information about a host, such as its com
 **Limitation:** A successful NetBIOS enumeration result should include the returned name table or equivalent Nmap/SMB evidence.
 
 **Evidence:**  
+
 ![Figure 1](evidence/IMG_5063.png)
 *Figure 1. NetBIOS enumeration attempt against the Metasploitable 2 target.*
 
@@ -89,7 +90,8 @@ A fast Nmap scan is used to quickly check commonly used TCP ports. A later, more
 **Finding:** The target was reachable. A separate fast-scan result is not available in the retained evidence.
 
 **Evidence:**  
-<!-- Insert screenshot: Challenge 2 fast Nmap scan. -->
+
+![Figure 2](evidence/IMG_5064.png)
 *Figure 2. Fast Nmap scan of the target machine.*
 
 ### Challenge 3 – DNS Records
