@@ -454,7 +454,7 @@ Wireshark was used to inspect a TCP packet exchanged between the target and the 
 ![Figure 24.1](evidence/IMG_5038.png)
 *Figure 24.1. Identifying TCP SYN and SYN-ACK packets exchanged between Kali Linux (10.0.2.15) and Metasploitable 2 (10.0.2.4) using Wireshark.*
 
-![Figure 24.2](evidence/IMG_5038.png)
+![Figure 24.2](evidence/5048D7CE-9A4D-47EA-B56C-311F77885AF0.png)
 *Figure 24.2. Inspecting the IP header of the target's SYN-ACK packet and identifying a TTL value of 64.*
 
 ![Figure 24.3](evidence/IMG_5038.png)
