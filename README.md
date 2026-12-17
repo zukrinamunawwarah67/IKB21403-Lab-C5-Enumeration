@@ -218,8 +218,15 @@ SMB enumeration was attempted using Nmap scripts and other SMB discovery tools. 
 **Finding:** SMB services were identified during the broader scan. The separate Challenge 11 NSE output is incomplete.
 
 **Evidence:**  
-<!-- Insert screenshot: smb-os-discovery and/or smb-enum-users output. -->
-*Figure 11. SMB NSE enumeration attempt.*
+
+![Figure 11.1. SMB OS discovery](evidence/challenge11-smb-1.png)
+*Figure 11.1. SMB OS discovery showing the operating system, computer name and workgroup/domain information of the Metasploitable 2 target.*
+
+![Figure 11.2. SMB user enumeration](evidence/challenge11-smb-2.png)
+*Figure 11.2. SMB user enumeration showing discovered user accounts, including sync, sys, user and www-data, together with their account information.*
+
+![Figure 11.3. SMB share enumeration](evidence/challenge11-smb-3.png)
+*Figure 11.3. SMB share enumeration identifying available network shares, including ADMIN$, IPC$, opt, print$ and tmp, with their access permissions.*
 
 ### Challenge 12 – Enum4linux
 
