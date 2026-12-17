@@ -237,8 +237,15 @@ The `enum4linux -a 10.0.2.4` command was used to enumerate SMB information. The 
 **Interpretation:** Exposing account names can help an attacker understand the accounts present on a system and may support further password-auditing attempts. Account enumeration should therefore be restricted where it is not required.
 
 **Evidence:**  
-<!-- Insert screenshots: enum4linux user/group output and workgroup information. -->
-*Figure 12. Enum4linux output showing discovered accounts and workgroup details.*
+
+![Figure 12.1. SMB server enumeration](evidence/challenge12-enum4linux-1.png)
+*Figure 12.1. Identifying the Samba server version and workgroup information.*
+
+![Figure 12.2. User enumeration](evidence/challenge12-enum4linux-2.png)
+*Figure 12.2. Enumerating user accounts available on the Metasploitable 2 target.*
+
+![Figure 12.3. SMB share enumeration](evidence/challenge12-enum4linux-3.png)
+*Figure 12.3. Identifying available SMB shares, including print$, tmp, opt, IPC$ and ADMIN$.*
 
 ### Challenge 13 – NFS Exports
 
