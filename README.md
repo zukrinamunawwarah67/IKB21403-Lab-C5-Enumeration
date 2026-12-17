@@ -386,12 +386,10 @@ LDAP was investigated further using LDAP search commands. The service was identi
 
 **Evidence:**  
 
-![Figure 21.1. LDAP service detection](evidence/challenge21-ldap-1.png)
-
+![Figure 21.1](evidence/IMG_5099.png)
 *Figure 21.1. Identifying the OpenLDAP service running on TCP port 389 using Nmap.*
 
-![Figure 21.2. LDAP directory enumeration](evidence/challenge21-ldap-2.png)
-
+![Figure 21.2](evidence/IMG_5098.png)
 *Figure 21.2. LDAP enumeration showing the dc=localdomain naming context and administrator distinguished name.*
 
 ### Challenge 22 – Correlation Table
