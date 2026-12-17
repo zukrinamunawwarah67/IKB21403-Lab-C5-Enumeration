@@ -364,8 +364,17 @@ DNSSEC-related enumeration was attempted. The result recorded during the exercis
 
 **Evidence:**  
 
-![Figure 20](evidence/IMG_5099.png)
-*Figure 20. DNSSEC enumeration showing no NSEC records found.*
+![Figure 20.1. DNSSEC enumeration](evidence/challenge20-dnssec-1.png)
+*Figure 20.1. Performing DNSSEC enumeration against the target DNS service.*
+
+![Figure 20.2. NSEC record analysis](evidence/challenge20-dnssec-2.png)
+*Figure 20.2. Checking DNS responses for NSEC records.*
+
+![Figure 20.3. DNSSEC query results](evidence/challenge20-dnssec-3.png)
+*Figure 20.3. Examining the DNSSEC enumeration results.*
+
+![Figure 20.4. Final DNSSEC findings](evidence/challenge20-dnssec-4.png)
+*Figure 20.4. Final output showing the records identified during the enumeration.*
 
 ### Challenge 21 – Windapsearch LDAP
 
