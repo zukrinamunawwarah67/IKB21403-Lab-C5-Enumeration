@@ -149,13 +149,13 @@ LDAP enumeration was performed against the target's LDAP service. The LDAP servi
 
 **Evidence:**  
 
-![Figure 6.1](evidence/IMG_5069.png)
+![Figure 6.1](evidence/IMG_5072.png)
 *Figure 6.1. LDAP service detection using Nmap and an initial ldapsearch query.*
 
-![Figure 6.2](evidence/IMG_5069.png)
+![Figure 6.2](evidence/IMG_5071.png)
 *Figure 6.2. LDAP enumeration showing the localdomain naming context and administrator distinguished name.*
 
-![Figure 6.3](evidence/IMG_5069.png)
+![Figure 6.3](evidence/IMG_5070.png)
 *Figure 6.3. Successful LDAP search displaying two directory entries.*
 
 ### Challenge 7 – SMTP VRFY / EXPN
