@@ -207,7 +207,8 @@ An anonymous FTP login was tested against the target. The login was accepted wit
 **Interpretation:** Anonymous access may allow users without individual accounts to access files on an FTP server. The permissions and contents of accessible directories should be reviewed to determine whether sensitive information is exposed.
 
 **Evidence:**  
-<!-- Insert screenshot: FTP anonymous login showing response code 230. -->
+
+![Figure 10](evidence/IMG_5016.png)
 *Figure 10. Successful anonymous FTP login to the target.*
 
 ### Challenge 11 – SMB NSE Enumeration
