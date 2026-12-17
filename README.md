@@ -385,8 +385,14 @@ LDAP was investigated further using LDAP search commands. The service was identi
 **Limitation:** The retained output supports LDAP enumeration, but it does not show the Windows Active Directory privileged groups listed as examples in the worksheet. Those groups are therefore not claimed as discovered.
 
 **Evidence:**  
-<!-- Insert screenshots: LDAP service detection and ldapsearch output. -->
-*Figure 21. LDAP search results showing the localdomain directory information.*
+
+![Figure 21.1. LDAP service detection](evidence/challenge21-ldap-1.png)
+
+*Figure 21.1. Identifying the OpenLDAP service running on TCP port 389 using Nmap.*
+
+![Figure 21.2. LDAP directory enumeration](evidence/challenge21-ldap-2.png)
+
+*Figure 21.2. LDAP enumeration showing the dc=localdomain naming context and administrator distinguished name.*
 
 ### Challenge 22 – Correlation Table
 
