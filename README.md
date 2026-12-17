@@ -417,8 +417,7 @@ SNMP enumeration was performed against the target machine at `10.0.2.4`\. The SN
 
 **Evidence:**
 
-<!-- Insert screenshot: SNMP enumeration table/output showing the retrieved system and network information. -->
-
+![Figure 22](evidence/IMG_5171.png)
 *Figure 22\. SNMP enumeration results showing system, hardware, process and network information collected from Metasploitable 2\.*
 
 ### Challenge 23 – DNS Cache Snooping
