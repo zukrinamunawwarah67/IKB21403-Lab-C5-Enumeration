@@ -586,10 +586,10 @@ A final enumeration summary was prepared in `challenge30_summary.txt` for target
 
 **Evidence:**  
 
-![Figure 30.1](evidence/IMG_5130.png)
+![Figure 30.1](evidence/IMG_5131.png)
 *Figure 30.1. Performing the final Nmap service and OS detection scan against Metasploitable 2 (10.0.2.4), identifying multiple open TCP ports, service versions and the Linux 2.6.x operating system.*
 
-![Figure 30.2](evidence/IMG_5131.png)
+![Figure 30.2](evidence/IMG_5130.png)
 *Figure 30.2. Displaying the final CTF enumeration summary, consolidating findings from 10 categories, including OS fingerprinting, open ports, SMB, SNMP, DNS, LDAP, NFS, SMTP, IPv6 and RPC enumeration.*
 
 ## 6. Overall Analysis
@@ -645,15 +645,3 @@ The final CTF summary documented 10 enumeration categories, including OS fingerp
 2. Nmap Project. (n.d.). *Nmap Reference Guide*. https://nmap.org/book/man.html
 3. Kali Linux. (n.d.). *Kali Linux Documentation*. https://www.kali.org/docs/
 4. Wireshark Foundation. (n.d.). *Wireshark User’s Guide*. https://www.wireshark.org/docs/
-
----
-
-## Evidence Image Checklist
-
-Replace each evidence placeholder in this README with the corresponding screenshot before submission. Upload the screenshots into an `evidence` folder in the same GitHub repository and use relative image links, for example:
-
-```markdown
-![Figure 1. NetBIOS enumeration](evidence/challenge01-netbios.png)
-```
-
-Keep the figure number and caption directly below or in the image alt text. Use readable screenshots that show the command and its output. Do not include screenshots that expose passwords or unrelated personal information.
