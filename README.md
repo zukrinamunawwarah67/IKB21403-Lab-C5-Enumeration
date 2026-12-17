@@ -548,7 +548,8 @@ The NTP trace test was attempted using `ntptrace 10.0.2.4`. A follow-up Nmap ser
 **Interpretation:** Since the NTP port was closed, the expected upstream time-server chain and stratum information could not be collected.
 
 **Evidence:**  
-<!-- Insert screenshot: ntptrace attempt and Nmap UDP 123 result. -->
+
+![Figure 28](evidence/IMG_5128.png)
 *Figure 28. NTP trace attempt and UDP port scan showing NTP as closed.*
 
 ### Challenge 29 – SMTP Enumeration via Nmap
@@ -560,7 +561,8 @@ SMTP enumeration was performed against TCP port 25 using the Nmap scripts `smtp-
 **Interpretation:** An open SMTP port does not automatically mean that the server allows unauthorised message relaying. The results should be reported as inconclusive user enumeration and no open relay detected by the test.
 
 **Evidence:**  
-<!-- Insert screenshots: smtp-enum-users and smtp-open-relay output. -->
+
+![Figure 29](evidence/IMG_5059.png)
 *Figure 29. SMTP enumeration results showing the script response and open-relay test.*
 
 ### Challenge 30 – Final CTF Enumeration
