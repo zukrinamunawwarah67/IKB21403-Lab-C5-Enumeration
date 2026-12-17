@@ -429,8 +429,12 @@ DNS cache snooping was included in the practical work. The retained evidence con
 **Limitation:** The final submission should include the actual `dig` output if it is available. An IP response or an NXDOMAIN response should only be interpreted according to the query flags and the DNS server's response.
 
 **Evidence:**  
-<!-- Insert screenshot: dig query with +norecurse and its complete response. -->
-*Figure 23. DNS cache snooping test against the target DNS service.*
+
+![Figure 23.1. DNS cache snooping for example.com](evidence/challenge23-example-com.png)
+*Figure 23.1. Performing a non-recursive DNS query for example.com against the target DNS server (10.0.2.4). The response returned no answer records.*
+
+![Figure 23.2. DNS cache snooping for google.com](evidence/challenge23-google-com.png)
+*Figure 23.2. Performing a non-recursive DNS query for google.com against the target DNS server (10.0.2.4). The response also returned no answer records.*
 
 ### Challenge 24 – Wireshark OS Detection
 
