@@ -135,7 +135,8 @@ TTL values can provide an initial indication of the operating system because dif
 **Interpretation:** A TTL of 64 is commonly associated with Linux/Unix systems. TTL is only an indicator and should be considered together with other evidence, such as Nmap OS detection.
 
 **Evidence:**  
-<!-- Insert screenshot: ping output or packet details showing TTL=64. -->
+
+![Figure 5](evidence/IMG_5069.png)
 *Figure 5. TTL value observed in a response from the target.*
 
 ### Challenge 6 – Anonymous LDAP Query
