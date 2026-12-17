@@ -256,7 +256,8 @@ The `showmount -e 10.0.2.4` command was used to check the NFS export list. The t
 **Interpretation:** An export entry using a broad path can indicate an overly permissive NFS configuration. The actual access available to a client depends on the server's export options and permissions, so the export listing alone should not be treated as proof that every file can be read or modified.
 
 **Evidence:**  
-<!-- Insert screenshot: showmount -e output showing /*. -->
+
+![Figure 13](evidence/IMG_5087.png)
 *Figure 13. NFS export listing returned by the target.*
 
 ### Challenge 14 – SNMP NSE
@@ -268,7 +269,8 @@ An SNMP NSE scan was performed against UDP port 161. The later scan reported `16
 **Interpretation:** The different results show why more than one enumeration method may be useful. A timeout from one query does not necessarily mean that every SNMP-related test will fail.
 
 **Evidence:**  
-<!-- Insert screenshot: nmap --script=snmp-info output. -->
+
+![Figure 14](evidence/IMG_5026.png)
 *Figure 14. SNMP NSE output identifying the SNMP service.*
 
 ### Challenge 15 – DNS Zone Transfer
