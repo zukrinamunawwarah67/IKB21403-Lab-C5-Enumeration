@@ -450,8 +450,15 @@ Wireshark was used to inspect a TCP packet exchanged between the target and the 
 **Interpretation:** The TTL value is consistent with a Linux/Unix host. The window-size value provides an additional fingerprinting clue, but it should not be used by itself to identify an exact operating system version.
 
 **Evidence:**  
-<!-- Insert screenshot: Wireshark packet list and packet details showing TTL and TCP window size. -->
-*Figure 24. Wireshark packet analysis showing TTL 64 and TCP window size 5792.*
+
+![Figure 24.1](evidence/IMG_5038.png)
+*Figure 24.1. Identifying TCP SYN and SYN-ACK packets exchanged between Kali Linux (10.0.2.15) and Metasploitable 2 (10.0.2.4) using Wireshark.*
+
+![Figure 24.2](evidence/IMG_5038.png)
+*Figure 24.2. Inspecting the IP header of the target's SYN-ACK packet and identifying a TTL value of 64.*
+
+![Figure 24.3](evidence/IMG_5038.png)
+*Figure 24.3. Inspecting the TCP header and identifying the SYN-ACK flags and window size of 5792 bytes.*
 
 ### Challenge 25 – IKE Scan VPN Fingerprinting
 
