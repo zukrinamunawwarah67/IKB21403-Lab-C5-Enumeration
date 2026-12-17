@@ -104,10 +104,11 @@ DNS enumeration was performed using DNS lookup tools, including `nslookup` and `
 
 **Evidence:**  
 
-![Figure 3.1](evidence/IMG_5065.png)
+![Figure 3.1](evidence/IMG_5066.png)
+*Figure 3.1. DNS enumeration using nslookup and dig ANY to retrieve DNS records.*
 
-![Figure 3.2](evidence/IMG_5066.png)
-*Figure 3. DNS enumeration showing the target DNS service and query results.*
+![Figure 3.2](evidence/IMG_5065.png)
+*Figure 3.2. DNS MX record lookup using dig MX to identify mail exchange information.*
 
 ### Challenge 4 – SNMPwalk
 
