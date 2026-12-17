@@ -508,19 +508,19 @@ The NTP check did not identify an accessible NTP service, and the earlier NTP sc
 ![Figure 26.6](evidence/IMG_5112.png)
 *Figure 26.6. Identifying the DNS service and retrieving the BIND version information, which indicates version 9.4.2.*
 
-![Figure 26.7](evidence/IMG_.png)
+![Figure 26.7](evidence/IMG_5119.png)
 *Figure 26.7. Enumerating SMB information, including the WORKGROUP name, target server details and available user accounts.*
 
-![Figure 26.8](evidence/IMG_.png)
+![Figure 26.8](evidence/IMG_5121.png)
 *Figure 26.8. Identifying available SMB shares, their access permissions and the target's password policy information.*
 
-![Figure 26.9](evidence/IMG_.png)
+![Figure 26.9](evidence/IMG_5122.png)
 *Figure 26.9. Retrieving additional SMB account information, including usernames and relative identifiers (RIDs), using enum4linux.*
 
-![Figure 26.10](evidence/IMG_.png)
+![Figure 26.10](evidence/IMG_5123.png)
 *Figure 26.10. Identifying open ports and running services on Metasploitable 2 using Nmap service detection.*
 
-![Figure 26.11](evidence/IMG_.png)
+![Figure 26.11](evidence/IMG_5125.png)
 *Figure 26.11. Identifying the target operating system as Linux 2.6.x and examining the versions of services running on the target.*
 
 ### Challenge 27 – IPv6 Discovery
