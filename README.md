@@ -148,8 +148,15 @@ LDAP enumeration was performed against the target's LDAP service. The LDAP servi
 **Interpretation:** The response shows that some directory metadata could be obtained without supplying credentials. However, it does not demonstrate that all directory objects or user credentials were accessible anonymously.
 
 **Evidence:**  
-<!-- Insert screenshots: nmap LDAP root-DSE output and ldapsearch output. -->
-*Figure 6. LDAP enumeration showing the directory naming context and root entry.*
+
+![Figure 6.1](evidence/IMG_5069.png)
+*Figure 6.1. LDAP service detection using Nmap and an initial ldapsearch query.*
+
+![Figure 6.2](evidence/IMG_5069.png)
+*Figure 6.2. LDAP enumeration showing the localdomain naming context and administrator distinguished name.*
+
+![Figure 6.3](evidence/IMG_5069.png)
+*Figure 6.3. Successful LDAP search displaying two directory entries.*
 
 ### Challenge 7 – SMTP VRFY / EXPN
 
