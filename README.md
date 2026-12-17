@@ -585,8 +585,12 @@ A final enumeration summary was prepared in `challenge30_summary.txt` for target
 **Interpretation:** The final profile brought together findings from several protocols and tools. Some individual tests produced negative or limited results, such as the NTP and IKE checks, while other services disclosed useful information. The final summary is a consolidation of the observed enumeration categories, not a claim that every possible service was vulnerable.
 
 **Evidence:**  
-<!-- Insert screenshots: challenge30_summary.txt and final Nmap service/version scan. -->
-*Figure 30. Final CTF enumeration summary showing 10 identified categories.*
+
+![Figure 30.1. Final Nmap service and OS enumeration](evidence/challenge30-nmap-final.png)
+*Figure 30.1. Performing the final Nmap service and OS detection scan against Metasploitable 2 (10.0.2.4), identifying multiple open TCP ports, service versions and the Linux 2.6.x operating system.*
+
+![Figure 30.2. Final CTF enumeration summary](evidence/challenge30-summary.png)
+*Figure 30.2. Displaying the final CTF enumeration summary, consolidating findings from 10 categories, including OS fingerprinting, open ports, SMB, SNMP, DNS, LDAP, NFS, SMTP, IPv6 and RPC enumeration.*
 
 ## 6. Overall Analysis
 
