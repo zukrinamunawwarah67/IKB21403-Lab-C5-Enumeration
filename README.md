@@ -179,8 +179,6 @@ NTP enumeration was attempted to identify time synchronisation information. The 
 
 **Evidence:**  
 
-**Evidence:**
-
 ![Figure 8.1](evidence/IMG_5075.png)
 *Figure 8.1. Checking NTP-related network ports and running processes on Metasploitable 2.*
 
