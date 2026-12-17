@@ -79,7 +79,7 @@ NetBIOS enumeration is used to collect information about a host, such as its com
 **Limitation:** A successful NetBIOS enumeration result should include the returned name table or equivalent Nmap/SMB evidence.
 
 **Evidence:**  
-<!-- Insert screenshot: Challenge 1 NetBIOS command and output. -->
+![Figure 1](evidence/IMG_5063.png)
 *Figure 1. NetBIOS enumeration attempt against the Metasploitable 2 target.*
 
 ### Challenge 2 – Fast Nmap Scan
