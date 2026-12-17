@@ -586,10 +586,10 @@ A final enumeration summary was prepared in `challenge30_summary.txt` for target
 
 **Evidence:**  
 
-![Figure 30.1. Final Nmap service and OS enumeration](evidence/challenge30-nmap-final.png)
+![Figure 30.1](evidence/IMG_5130.png)
 *Figure 30.1. Performing the final Nmap service and OS detection scan against Metasploitable 2 (10.0.2.4), identifying multiple open TCP ports, service versions and the Linux 2.6.x operating system.*
 
-![Figure 30.2. Final CTF enumeration summary](evidence/challenge30-summary.png)
+![Figure 30.2](evidence/IMG_5131.png)
 *Figure 30.2. Displaying the final CTF enumeration summary, consolidating findings from 10 categories, including OS fingerprinting, open ports, SMB, SNMP, DNS, LDAP, NFS, SMTP, IPv6 and RPC enumeration.*
 
 ## 6. Overall Analysis
